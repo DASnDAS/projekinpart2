@@ -155,9 +155,9 @@ const GALAT_PESAN = {
   404: "Model tidak ditemukan (404). Periksa model di Pengaturan.",
   413: "Permintaan terlalu besar (413). Kurangi pengetahuan aktif atau mulai ulang percakapan.",
   429: "Terlalu banyak permintaan atau kuota habis (429). Tunggu sebentar atau cek kuota di Google AI Studio.",
-  503: "-",
+  503: "-_-",
   504: "Gemini terlalu lama menjawab (504). Coba lagi, atau persempit permintaan.",
-  529: "-",
+  529: "-_-",
 };
 const STOP_REFUSAL = new Set(["SAFETY", "PROHIBITED_CONTENT", "BLOCKLIST", "SPII", "IMAGE_SAFETY", "RECITATION"]);
 
@@ -470,7 +470,7 @@ export function createApi({ store, env, fetchFn = (...a) => fetch(...a), sleep =
       if (r.status !== 200) {
         const dasar = GALAT_PESAN[r.status] || `Galat dari Gemini (${r.status}).`;
         const detail = r.body?.error?.message;
-        throw new Galat("GALAT_GEMINI", detail ? `${dasar} Detail: ${detail}` : dasar);
+        throw new Galat("GALAT_GEMINI", detail && r.status !== 503 ? `${dasar} Detail: ${detail}` : dasar);
       }
 
       const { jawaban, stopReason, usage } = olahJawaban(r.body);
