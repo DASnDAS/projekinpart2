@@ -155,7 +155,7 @@ const GALAT_PESAN = {
   404: "Model tidak ditemukan (404). Periksa model di Pengaturan.",
   413: "Permintaan terlalu besar (413). Kurangi pengetahuan aktif atau mulai ulang percakapan.",
   429: "Terlalu banyak permintaan atau kuota habis (429). Tunggu sebentar atau cek kuota di Google AI Studio.",
-  503: "Server Gemini sedang sibuk (503). Sudah dicoba ulang otomatis, termasuk dengan model cadangan. Coba lagi 1–2 menit lagi.",
+  503: "",
   504: "Gemini terlalu lama menjawab (504). Coba lagi, atau persempit permintaan.",
   529: "Server Gemini sedang sibuk (529). Coba lagi beberapa saat.",
 };
