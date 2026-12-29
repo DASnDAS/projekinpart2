@@ -285,7 +285,15 @@ function dialog({ judul, isi, tombol = [{ id: "tutup", label: "Tutup" }], onKlik
 }
 const konfirmasi = async (judul, teks, label = "Ya, lanjutkan") =>
   (await dialog({ judul, isi: `<p style="margin:0">${esc(teks)}</p>`, tombol: [{ id: "batal", label: "Batal" }, { id: "ya", label, kelas: "danger" }] })) === "ya";
+const SIMBOL = { le: "≤", leq: "≤", ge: "≥", geq: "≥", lt: "<", gt: ">", ne: "≠", neq: "≠", approx: "≈", times: "×", div: "÷", pm: "±", cdot: "·", to: "→", rightarrow: "→" };
+const rapikanRumus = (t) => String(t ?? "").replace(/(\$\$?)(?!\s)([^$|\n]{1,120}?)(?<!\s)\1/g, (asli, _, x) =>
+  !/\\|[<>=≤≥]|^\d[\d.,]*%?$/.test(x) ? asli : x
+    .replace(/\\text\s*\{([^}]*)\}/g, "$1")
+    .replace(/\\frac\s*\{([^}]*)\}\s*\{([^}]*)\}/g, "$1/$2")
+    .replace(/\\([a-zA-Z]+)/g, (m, k) => SIMBOL[k] || m)
+    .replace(/\\%/g, "%"));
 function md(t) {
+  t = rapikanRumus(t);
   if (window.marked && window.DOMPurify) return DOMPurify.sanitize(marked.parse(t, { breaks: true, gfm: true }));
   return `<pre style="white-space:pre-wrap">${esc(t)}</pre>`;
 }
